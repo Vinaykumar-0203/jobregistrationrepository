@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Students</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <h2>Registered Students</h2>
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Username</th>
+            <th>Gender</th>
+            <th>Technologies</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Experience</th>
+            <th>Location</th>
+        </tr>
+        <tbody>
+        {% for s in students %}
+        <tr>
+         
+            <td>{{s.id}}</td>
+            <td>{{ s.username }}</td>
+            <td>{{ s.gender }}</td>
+            <td>{{ s.technologies }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.mobile_number }}</td>
+            <td>{{ s.experience }}</td>
+            <td>{{ s.location }}</td>
+        </tr>
+        {% endfor %}
+         </tbody> 
+   </table>
+<center><p><a href="/register" class = "btn btn-primary">Register Another Student</a></p></center>
+
+</body>
+</html>

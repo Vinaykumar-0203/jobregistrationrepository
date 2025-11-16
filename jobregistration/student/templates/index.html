@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-image: url("{% static 'job.jpg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        input{border: 2px solid;}
+        textarea{width: 100%;height:150px border-box;border: 2px solid black;}
+        select{width: 100px;height: 80px;border: 2px solid black;padding: 16px 20px;}
+        button{background-color: blueviolet;border: 2px solid;padding: 16px 32px;margin: 4px 2px;cursor:pointer;}
+        li{background-color: antiquewhite; color:red;}
+    </style>
+</head>
+<body>
+    <header>
+        <div style="background-color: #f0f8ff;border: 6px solid; text-align: center;padding: 15px 0;">
+            <h1 style="font-size: 40px;color:hsla(0, 94%, 50%, 0.979);">Job Registration</h1>
+            <a href="https://www.w3schools.com/html/">click here</a>
+            
+        </div>
+    </header>
+    <br><br>
+    <main>
+        <section style="border: 6px solid #e6e6fa;">
+            <form  action ="/register/" method="POST" enctype="multipart/form-data" style="padding: 20px;">
+                 {% csrf_token %}
+        
+                <div>
+                    Enter Your Name:
+                    <input type="text" name="username" required minlength="3" maxlength="10" placeholder="Enter your name"> 
+                </div>
+                <div>
+                <br>
+                    Enter Your Surname: 
+                    <input type="text" name="surname" placeholder="Enter your surname" disabled>
+                </div>
+                <div>
+                    Select Your Gender:
+                    <label><input type="radio" name="gender" value="Male">Male</input></label>
+                    <label><input type="radio" name="gender" value="Female">Female</input></label>
+                </div>
+                <br>
+                <div>
+                    Select Technologies:
+                    <input type ="checkbox" id="java" name="technologies" value="java">
+                    <label for="java">Java</label>
+                    <input type ="checkbox" id="Python" name="technologies" value="Python">
+                    <label for="Python">Python</label>
+                    <input type ="checkbox" id="HTML" name="technologies" value="HTML">
+                    <label for="HTML">HTML</label>
+                </div>
+                <br>
+                <div>
+                    Enter Your Password:
+                    <input type="password"  name="password" required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="password should contain numbers,one cap letter,one small letter,and min 8 characters are required">
+                    <input type="reset" value="Reset">
+                </div>
+                <br>
+                <div>
+                    Select Date of Birth:
+                    <input type="date" name="dob"required>
+                </div>
+                <br>
+                <div>
+                    Upload Your Resume: 
+                    <input type ="file" name="resume" accept=".pdf">
+                    Upload Your Experience Letter:
+                    <input type ="file" name="experience_letter" accept=".pdf">
+                </div>
+                <br>
+                <div>
+                    Enter Your Email:
+                    <input type ="email" name="email" required >
+                    <br><br>
+                    Enter Your alternate Email:
+                    <input type ="email"  name="alternate_email" required >
+                </div>
+                <br>
+                <div>
+                    Enter Your Linkedin profile:
+                    <input type ="url" name="linkedin_profile" >
+                </div>
+                <br>
+                <div>
+                    Enter Your Mobile Number:
+                    <input type ="tel" name="mobile_number" pattern="[0-9]{2}-[0-9]{10}">
+                </div>
+                <br>
+                <div> 
+                    Enter Your Experience:
+                    <input type ="number" name="experience" min="0" max="20">
+                </div>
+                <br><br>
+                <div>
+                    Enter Your Remarks:
+                    <br>
+                    <textarea name ="remarks" rows="4" cols="50" placeholder="User to enter remarks"></textarea>
+                </div>
+                <div>
+                    Select Your Location:
+                    <br>
+                    <select name="location"multiple>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Bengalore">Bengalore</option>
+                    <option value="Chennai">Chennai</option>
+                    </select>
+                </div>
+                <br>
+                <div>
+                    <center><button type="submit" title="Click here" accesskey="s">Register</button></center>
+                </div>  
+            </form>
+      </section>
+      <br><br>
+      <aside style="padding:20px;border:6px solid#e6e6fa;">
+            <center><button>
+                <img src="{% static 'mahindra-thar.jpg'%}" alt="icon" width="200" height="200">
+                <input type="button" value="register" onclick='alert("Form Submitted")'> 
+            </button>
+            </center>
+            <br><br>
+          <!---  <div>
+                Payment here:
+                <br>
+                <iframe src={% static 'qr.png' %} alt="payment QR Code" height="250" width="250"></iframe>
+            </div>
+            <div>
+                <ol>
+                    <li>payment once done cannot be refunded</li>
+                    <li>payment should be done in Indian currency only ₹</li>
+                    <li>contact your bank for any issues</li>
+                </ol>
+            </div>-->
+            
+      </aside>
+    </main>
+    <br><br>
+    <footer style=" border: 6px solid; background-color: #f0f8ff; width: 100%; height: 50px; text-align: center;padding: 15px 0;">
+        <p>&copy;2025 Job Registration Portal</p>
+    </footer>
+</body>
+</html>
